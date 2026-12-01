@@ -1,20 +1,20 @@
-# IPv4 հասցեների սորտավորում
+# Sorting IPv4 addresses
 
-Ծրագիրը ստեղծում է 200 MB չափով տեքստային ֆայլ՝ ամեն տողում մեկ պատահական IPv4 հասցեով։ Հետո հասցեները դասավորում է փոքրից մեծ։
+This project has two Node.js scripts. One generates a 200 MB text file with a random IPv4 address on each line. The other sorts the addresses from smallest to largest.
 
-## Ինչպես գործարկել
+## Running it
 
-Պետք է Node.js 18 կամ ավելի նոր տարբերակ։ Նախագծի թղթապանակում բացիր տերմինալը և հերթով գործարկիր այս երկու հրամանները․
+With Node.js 18 or later installed, open a terminal in the project folder and run:
 
 ```bash
 node generate.js
 node sort.js
 ```
 
-Առաջին հրամանը ստեղծում է `ips.txt` ֆայլը։ Եթե այն արդեն կա, հրամանը նորից է գրում դրա պարունակությունը։ Երկրորդ հրամանի ավարտից հետո բացիր նույն թղթապանակի `sorted.txt` ֆայլը․ այնտեղ կտեսնես դասավորված հասցեները։
+The first command creates `ips.txt`. Running it again replaces that file with a new set of addresses. The second command saves the sorted list to `sorted.txt` in the same folder.
 
-## Ինչպես է որոշվում հերթականությունը
+## How the sort works
 
-Օրինակ՝ `10.0.0.2` հասցեն գալիս է `10.0.0.10`-ից առաջ։ Առաջին երեք մասերը նույնն են, իսկ վերջին մասում 2-ը փոքր է 10-ից։
+Take `10.0.0.2` and `10.0.0.10`. The first three parts match, so the last part decides the order. Since 2 is smaller than 10, `10.0.0.2` comes first.
 
-Ծրագիրը ֆայլը կարդում է տող առ տող և յուրաքանչյուր հասցեն դարձնում մեկ 32-բիթանոց թիվ։ Այդ թվերը պահում է `Uint32Array` զանգվածում, սորտավորում և նորից գրում հասցեների տեսքով։ Եթե նույն հասցեն մի քանի անգամ է հանդիպում, արդյունքի մեջ էլ նույնքան անգամ է մնում։
+The script reads one line at a time, converts each address to a 32-bit number and stores it in a `Uint32Array`. It then sorts the numbers and writes them back as IP addresses. If an address appears twice in the input, it appears twice in the output too.
